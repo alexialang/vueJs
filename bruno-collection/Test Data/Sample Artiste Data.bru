@@ -1,0 +1,40 @@
+meta {
+  name: Sample Artiste Data
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/artistes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Les Voyageurs du Temps",
+    "genre": "Folk",
+    "biographie": "Groupe folk français mélangeant instruments traditionnels et sonorités modernes. Leurs textes poétiques racontent des histoires de voyage à travers les époques.",
+    "origine": "Bretagne, France",
+    "membres": 5,
+    "albumsCount": 2,
+    "siteWeb": "https://www.lesvoyageursdutemps.fr",
+    "image": "voyageurs-temps.jpg"
+  }
+}
+
+tests {
+  test("Sample artiste created successfully", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Artiste has all expected properties", function() {
+    const artiste = res.getBody();
+    expect(artiste.nom).to.equal('Les Voyageurs du Temps');
+    expect(artiste.genre).to.equal('Folk');
+    expect(artiste.origine).to.equal('Bretagne, France');
+    
+    // Store ID for cleanup if needed
+    bru.setVar("sampleArtisteId", artiste.id);
+  });
+}

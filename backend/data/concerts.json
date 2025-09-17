@@ -1,0 +1,51 @@
+{
+  "concerts": [
+    {
+      "id": 1,
+      "nom": "Festival Rock Summer",
+      "date": "2025-07-15T20:00:00Z",
+      "lieu": "Stade Olympique",
+      "style": "Rock",
+      "prix": 45.5,
+      "description": "Grande soirée rock avec les meilleurs artistes",
+      "artistesIds": [
+        1,
+        2,
+        3
+      ],
+      "capacite": 50000,
+      "statut": "planifie"
+    },
+    {
+      "id": 2,
+      "nom": "Jazz Night Session",
+      "date": "2025-06-20T17:30:00.000Z",
+      "lieu": "Club Blue Note",
+      "style": "Jazz",
+      "prix": 25,
+      "description": "Soirée jazz intime avec des musiciens de renom",
+      "artistesIds": [
+        4,
+        5
+      ],
+      "capacite": 200,
+      "statut": "planifie"
+    },
+    {
+      "id": 3,
+      "nom": "Electro Beach Party",
+      "date": "2025-09-30T20:00:00.000Z",
+      "lieu": "Plage des Sables d'Or",
+      "style": "Electro",
+      "prix": 35,
+      "description": "Rave party sur la plage jusqu'au lever du soleil",
+      "artistesIds": [
+        6,
+        7,
+        8
+      ],
+      "capacite": 5000,
+      "statut": "planifie"
+    }
+  ]
+}

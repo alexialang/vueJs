@@ -1,0 +1,43 @@
+meta {
+  name: PUT Update Artiste
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}{{apiPrefix}}/artistes/{{newArtisteId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Test Artist Bruno - MODIFIÉ",
+    "genre": "Rock",
+    "biographie": "Artiste de test modifié avec Bruno - maintenant c'est du rock !",
+    "origine": "Lyon, France",
+    "membres": 4,
+    "albumsCount": 2,
+    "siteWeb": "https://www.test-artist-bruno-modified.com",
+    "image": "test-artist-modified.jpg"
+  }
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Artiste has been updated", function() {
+    const artiste = res.getBody();
+    expect(artiste.nom).to.equal('Test Artist Bruno - MODIFIÉ');
+    expect(artiste.genre).to.equal('Rock');
+    expect(artiste.origine).to.equal('Lyon, France');
+    expect(artiste.albumsCount).to.equal(2);
+  });
+  
+  test("ID remains unchanged", function() {
+    const artiste = res.getBody();
+    expect(artiste.id).to.equal(parseInt(bru.getVar("newArtisteId")));
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: GET All Concerts
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/concerts
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is an array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("Each concert has required properties", function() {
+    const concerts = res.getBody();
+    if (concerts.length > 0) {
+      const concert = concerts[0];
+      expect(concert).to.have.property('id');
+      expect(concert).to.have.property('nom');
+      expect(concert).to.have.property('date');
+      expect(concert).to.have.property('lieu');
+      expect(concert).to.have.property('style');
+      expect(concert).to.have.property('prix');
+    }
+  });
+}

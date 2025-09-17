@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "name": "API Concerts & Artistes",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"],
+  "preRequestScript": "",
+  "postResponseScript": ""
+}

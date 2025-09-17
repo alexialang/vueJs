@@ -1,0 +1,44 @@
+meta {
+  name: PUT Update Concert
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}{{apiPrefix}}/concerts/{{newConcertId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Test Concert Bruno - MODIFIÉ",
+    "date": "2025-12-26T21:00:00Z",
+    "lieu": "Nouvelle Salle de Test",
+    "style": "Rock",
+    "prix": 35.0,
+    "description": "Concert de test modifié avec Bruno",
+    "artistesIds": [1, 2, 3],
+    "capacite": 1500,
+    "statut": "confirme"
+  }
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Concert has been updated", function() {
+    const concert = res.getBody();
+    expect(concert.nom).to.equal('Test Concert Bruno - MODIFIÉ');
+    expect(concert.style).to.equal('Rock');
+    expect(concert.prix).to.equal(35.0);
+    expect(concert.statut).to.equal('confirme');
+  });
+  
+  test("ID remains unchanged", function() {
+    const concert = res.getBody();
+    expect(concert.id).to.equal(parseInt(bru.getVar("newConcertId")));
+  });
+}

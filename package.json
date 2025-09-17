@@ -1,0 +1,21 @@
+{
+  "name": "vuejs-concerts-artistes",
+  "version": "1.0.0",
+  "description": "Application fullstack de gestion des concerts et artistes",
+  "scripts": {
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ..",
+    "dev": "concurrently \"npm run start-backend\" \"npm run start-frontend\"",
+    "start-backend": "cd backend && npm start",
+    "start-frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "npm": ">=10.0.0"
+  },
+  "keywords": ["vuejs", "express", "concerts", "artistes", "fullstack"],
+  "author": "",
+  "license": "ISC"
+}

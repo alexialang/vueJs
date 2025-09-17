@@ -1,0 +1,48 @@
+meta {
+  name: POST Create Concert
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/concerts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Test Concert Bruno",
+    "date": "2025-12-25T20:00:00Z",
+    "lieu": "Salle de Test",
+    "style": "Pop",
+    "prix": 30.0,
+    "description": "Concert de test créé avec Bruno",
+    "artistesIds": [1, 2],
+    "capacite": 1000,
+    "statut": "planifie"
+  }
+}
+
+tests {
+  test("Status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response contains created concert", function() {
+    const concert = res.getBody();
+    expect(concert).to.have.property('id');
+    expect(concert.nom).to.equal('Test Concert Bruno');
+    expect(concert.style).to.equal('Pop');
+    expect(concert.prix).to.equal(30.0);
+  });
+  
+  test("Concert has auto-generated ID", function() {
+    const concert = res.getBody();
+    expect(concert.id).to.be.a('number');
+    expect(concert.id).to.be.greaterThan(0);
+    
+    // Store the ID for later use in other tests
+    bru.setVar("newConcertId", concert.id);
+  });
+}

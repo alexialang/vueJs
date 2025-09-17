@@ -1,0 +1,35 @@
+meta {
+  name: GET Concert by ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/concerts/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Concert has correct ID", function() {
+    const concert = res.getBody();
+    expect(concert.id).to.equal(1);
+  });
+  
+  test("Concert has all required properties", function() {
+    const concert = res.getBody();
+    expect(concert).to.have.property('nom');
+    expect(concert).to.have.property('date');
+    expect(concert).to.have.property('lieu');
+    expect(concert).to.have.property('style');
+    expect(concert).to.have.property('prix');
+    expect(concert).to.have.property('description');
+    expect(concert).to.have.property('artistesIds');
+    expect(concert).to.have.property('capacite');
+    expect(concert).to.have.property('statut');
+  });
+}

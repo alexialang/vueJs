@@ -1,0 +1,21 @@
+meta {
+  name: DELETE Concert
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}{{apiPrefix}}/concerts/{{newConcertId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+  
+  test("Response body is empty", function() {
+    expect(res.getBody()).to.equal('');
+  });
+}

@@ -1,0 +1,41 @@
+meta {
+  name: Sample Concert Data
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/concerts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Festival Electro Summer",
+    "date": "2025-08-15T22:00:00Z",
+    "lieu": "Parc des Expositions",
+    "style": "Electro",
+    "prix": 42.5,
+    "description": "Le plus grand festival électro de l'été avec les meilleurs DJs internationaux",
+    "artistesIds": [6, 7, 8],
+    "capacite": 15000,
+    "statut": "confirme"
+  }
+}
+
+tests {
+  test("Sample concert created successfully", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Concert has all expected properties", function() {
+    const concert = res.getBody();
+    expect(concert.nom).to.equal('Festival Electro Summer');
+    expect(concert.style).to.equal('Electro');
+    expect(concert.capacite).to.equal(15000);
+    
+    // Store ID for cleanup if needed
+    bru.setVar("sampleConcertId", concert.id);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: GET Artiste Not Found
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/artistes/99999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+  
+  test("Error message is correct", function() {
+    const response = res.getBody();
+    expect(response.error).to.equal('Artiste non trouvé');
+  });
+}

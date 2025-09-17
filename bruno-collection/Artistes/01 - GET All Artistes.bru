@@ -1,0 +1,33 @@
+meta {
+  name: GET All Artistes
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/artistes
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is an array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("Each artiste has required properties", function() {
+    const artistes = res.getBody();
+    if (artistes.length > 0) {
+      const artiste = artistes[0];
+      expect(artiste).to.have.property('id');
+      expect(artiste).to.have.property('nom');
+      expect(artiste).to.have.property('genre');
+      expect(artiste).to.have.property('biographie');
+      expect(artiste).to.have.property('origine');
+    }
+  });
+}

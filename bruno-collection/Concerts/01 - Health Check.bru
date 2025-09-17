@@ -1,0 +1,21 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("API est accessible", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Réponse contient le statut OK", function() {
+    expect(res.getBody().status).to.equal("OK");
+  });
+}

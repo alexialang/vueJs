@@ -1,0 +1,33 @@
+meta {
+  name: GET Artistes with Filter
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/artistes?genre=Jazz
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("All artistes are Jazz genre", function() {
+    const artistes = res.getBody();
+    artistes.forEach(artiste => {
+      expect(artiste.genre).to.equal('Jazz');
+    });
+  });
+  
+  test("Contains expected Jazz artists", function() {
+    const artistes = res.getBody();
+    expect(artistes.length).to.be.greaterThan(0);
+    
+    // Check for specific jazz artists from the data
+    const artistNames = artistes.map(a => a.nom);
+    expect(artistNames).to.include('Sophie Martinez Quartet');
+  });
+}

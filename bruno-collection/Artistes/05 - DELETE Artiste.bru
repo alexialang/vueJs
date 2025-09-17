@@ -1,0 +1,21 @@
+meta {
+  name: DELETE Artiste
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}{{apiPrefix}}/artistes/{{newArtisteId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+  
+  test("Response body is empty", function() {
+    expect(res.getBody()).to.equal('');
+  });
+}

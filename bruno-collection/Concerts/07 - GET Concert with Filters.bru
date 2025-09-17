@@ -1,0 +1,24 @@
+meta {
+  name: GET Concert with Filters
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/concerts?style=Rock
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("All concerts are Rock style", function() {
+    const concerts = res.getBody();
+    concerts.forEach(concert => {
+      expect(concert.style).to.equal('Rock');
+    });
+  });
+}

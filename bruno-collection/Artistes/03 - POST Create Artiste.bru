@@ -1,0 +1,47 @@
+meta {
+  name: POST Create Artiste
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/artistes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Test Artist Bruno",
+    "genre": "Pop",
+    "biographie": "Artiste de test créé avec Bruno pour valider l'API",
+    "origine": "Paris, France",
+    "membres": 3,
+    "albumsCount": 1,
+    "siteWeb": "https://www.test-artist-bruno.com",
+    "image": "test-artist.jpg"
+  }
+}
+
+tests {
+  test("Status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response contains created artiste", function() {
+    const artiste = res.getBody();
+    expect(artiste).to.have.property('id');
+    expect(artiste.nom).to.equal('Test Artist Bruno');
+    expect(artiste.genre).to.equal('Pop');
+    expect(artiste.origine).to.equal('Paris, France');
+  });
+  
+  test("Artiste has auto-generated ID", function() {
+    const artiste = res.getBody();
+    expect(artiste.id).to.be.a('number');
+    expect(artiste.id).to.be.greaterThan(0);
+    
+    // Store the ID for later use in other tests
+    bru.setVar("newArtisteId", artiste.id);
+  });
+}

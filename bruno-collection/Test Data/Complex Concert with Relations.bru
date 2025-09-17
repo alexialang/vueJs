@@ -1,0 +1,43 @@
+meta {
+  name: Complex Concert with Relations
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/concerts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Mega Festival Multi-Genres",
+    "date": "2025-09-30T18:00:00Z",
+    "lieu": "Stade de France",
+    "style": "Mixte",
+    "prix": 75.0,
+    "description": "Un festival exceptionnel réunissant tous les genres musicaux : rock, jazz, électro et plus encore !",
+    "artistesIds": [1, 2, 4, 6, 7],
+    "capacite": 80000,
+    "statut": "planifie"
+  }
+}
+
+tests {
+  test("Complex concert created successfully", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Concert has multiple artists", function() {
+    const concert = res.getBody();
+    expect(concert.artistesIds).to.be.an('array');
+    expect(concert.artistesIds.length).to.be.greaterThan(3);
+  });
+  
+  test("Concert is high capacity event", function() {
+    const concert = res.getBody();
+    expect(concert.capacite).to.be.greaterThan(50000);
+    expect(concert.prix).to.be.greaterThan(50);
+  });
+}
