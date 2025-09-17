@@ -1,4 +1,4 @@
-# Projet Vue.js - Gestion des Concerts et Artistes
+# Projet Vue.js - Gestion des Concerts et Artistes LANG Alexia DFS GROUPE 1
 
 Un projet fullstack avec Vue.js (frontend) et Express.js (backend) pour la gestion des concerts et artistes.
 
